@@ -1,0 +1,25 @@
+{
+  "appId": "com.localnotebook.app",
+  "productName": "LocalNotebook",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "dist/**/*",
+    "dist-electron/**/*",
+    "build/icon.ico",
+    "build/icon.png",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "node_modules/sql.js/dist/sql-wasm.wasm",
+      "to": "sql-wasm.wasm"
+    }
+  ],
+  "win": {
+    "icon": "build/icon.ico",
+    "target": ["portable"]
+  }
+}

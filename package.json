@@ -1,0 +1,58 @@
+{
+  "name": "local-notebook",
+  "version": "1.1.0",
+  "author": "qwqaqnqmq",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qwqaqnqmq/LocalNotebook.git"
+  },
+  "private": true,
+  "description": "Local-first, anti-risk-control NotebookLM alternative for Desktop (Electron) and Mobile (Android Capacitor)",
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev:vite": "vite",
+    "build:web": "tsc --noEmit && vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "desktop:dev": "concurrently -k \"npm run dev:vite\" \"wait-on http://localhost:5173 && npm run build:electron && electron .\"",
+    "desktop:start": "npm run build:web && npm run build:electron && electron .",
+    "desktop:build": "npm run build:web && npm run build:electron && electron-builder --win",
+    "android:sync": "npm run build:web && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "^6.0.2",
+    "@capacitor/preferences": "^6.0.3",
+    "@fontsource/newsreader": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "framer-motion": "^15.0.1",
+    "katex": "^0.16.11",
+    "lucide-react": "^0.468.0",
+    "mermaid": "^11.4.1",
+    "pdfjs-dist": "^4.9.155",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^9.0.1",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.0",
+    "remark-math": "^6.0.0",
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "wait-on": "^8.0.1"
+  }
+}

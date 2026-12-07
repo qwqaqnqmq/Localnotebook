@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">LocalNotebook</string>
+    <string name="title_activity_main">LocalNotebook</string>
+    <string name="package_name">com.localnotebook.app</string>
+    <string name="custom_url_scheme">com.localnotebook.app</string>
+</resources>

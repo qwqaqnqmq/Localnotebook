@@ -1,0 +1,892 @@
+@import 'katex/dist/katex.min.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  [data-accent='purple'] {
+    --accent-from: #6366f1;
+    --accent-to: #a855f7;
+    --accent-text-light: #6d28d9;
+    --accent-text-dark: #c4b5fd;
+    --accent-glow: rgba(139, 92, 246, 0.45);
+    --accent-soft: rgba(139, 92, 246, 0.14);
+  }
+  [data-accent='blue'] {
+    --accent-from: #2563eb;
+    --accent-to: #38bdf8;
+    --accent-text-light: #1d4ed8;
+    --accent-text-dark: #93c5fd;
+    --accent-glow: rgba(59, 130, 246, 0.45);
+    --accent-soft: rgba(59, 130, 246, 0.14);
+  }
+  [data-accent='orange'] {
+    --accent-from: #ea580c;
+    --accent-to: #f59e0b;
+    --accent-text-light: #c2410c;
+    --accent-text-dark: #fdba74;
+    --accent-glow: rgba(249, 115, 22, 0.45);
+    --accent-soft: rgba(249, 115, 22, 0.14);
+  }
+  [data-accent='pink'] {
+    --accent-from: #db2777;
+    --accent-to: #f472b6;
+    --accent-text-light: #be185d;
+    --accent-text-dark: #f9a8d4;
+    --accent-glow: rgba(236, 72, 153, 0.45);
+    --accent-soft: rgba(236, 72, 153, 0.14);
+  }
+  [data-accent='cyan'] {
+    --accent-from: #0891b2;
+    --accent-to: #22d3ee;
+    --accent-text-light: #0e7490;
+    --accent-text-dark: #67e8f9;
+    --accent-glow: rgba(6, 182, 212, 0.45);
+    --accent-soft: rgba(6, 182, 212, 0.14);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    max-width: 100vw;
+    margin: 0;
+    overflow: hidden;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    font-optical-sizing: auto;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Default Academic LaTeX + Editorial Slender Serif Typography */
+  body {
+    font-family:
+      'KaTeX_Main',
+      'Latin Modern Roman',
+      'Newsreader',
+      'Source Han Serif CN',
+      'Noto Serif SC',
+      'Songti SC',
+      'STSong',
+      'PingFang SC',
+      'HarmonyOS Sans SC',
+      'Microsoft YaHei UI',
+      serif;
+    letter-spacing: 0.012em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* Colored UI Typography driven by user accent theme */
+.accent-text {
+  color: var(--accent-text-light);
+}
+.dark .accent-text {
+  color: var(--accent-text-dark);
+}
+
+/* Full-Color Curved Arch Box (User Questions & Important Highlights) */
+.accent-bubble {
+  background: linear-gradient(132deg, var(--accent-from) 0%, var(--accent-to) 100%);
+  color: #ffffff;
+  border-radius: 26px;
+  box-shadow:
+    0 12px 28px -8px var(--accent-glow),
+    0 3px 10px -2px rgba(15, 23, 42, 0.2),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.36);
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accent-bubble:hover {
+  transform: scale(1.01);
+  box-shadow:
+    0 18px 36px -8px var(--accent-glow),
+    0 4px 12px -2px rgba(15, 23, 42, 0.25),
+    inset 0 1px 2px rgba(255, 255, 255, 0.45);
+}
+
+.accent-bubble a,
+.accent-bubble strong,
+.accent-bubble code {
+  color: #ffffff !important;
+}
+
+/* Safe area helpers for mobile & tablet notches/home bars */
+.safe-pt {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+.safe-pb {
+  padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+}
+
+/* Frameless Electron transparent drag bar */
+.app-drag-region {
+  -webkit-app-region: drag;
+  user-select: none;
+}
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Soft Organic Aurora Flow Keyframes (GPU-accelerated, ultra-gentle) */
+@keyframes auroraFlowA {
+  0% {
+    transform: translate3d(-8%, -6%, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(10%, 8%, 0) scale(1.12) rotate(12deg);
+  }
+  66% {
+    transform: translate3d(-4%, 12%, 0) scale(0.96) rotate(-8deg);
+  }
+  100% {
+    transform: translate3d(-8%, -6%, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes auroraFlowB {
+  0% {
+    transform: translate3d(10%, -10%, 0) scale(1.04) rotate(0deg);
+  }
+  45% {
+    transform: translate3d(-12%, 10%, 0) scale(1.16) rotate(-16deg);
+  }
+  78% {
+    transform: translate3d(6%, 14%, 0) scale(0.95) rotate(10deg);
+  }
+  100% {
+    transform: translate3d(10%, -10%, 0) scale(1.04) rotate(0deg);
+  }
+}
+
+@keyframes auroraFlowC {
+  0% {
+    transform: translate3d(0%, 10%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(12%, -10%, 0) scale(1.14) rotate(18deg);
+  }
+  100% {
+    transform: translate3d(0%, 10%, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes geminiGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulseLine {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.aurora-blob-1 {
+  animation: auroraFlowA 28s ease-in-out infinite;
+  will-change: transform;
+}
+.aurora-blob-2 {
+  animation: auroraFlowB 34s ease-in-out infinite;
+  will-change: transform;
+}
+.aurora-blob-3 {
+  animation: auroraFlowC 30s ease-in-out infinite;
+  will-change: transform;
+}
+.flow-pulse {
+  animation: pulseLine 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob-1,
+  .aurora-blob-2,
+  .aurora-blob-3,
+  .gemini-gradient-text,
+  .gemini-btn,
+  .flow-pulse {
+    animation: none !important;
+  }
+}
+
+/* Academic LaTeX + Claude Slender Editorial Typography:
+   Uses locally bundled KaTeX_Main (Computer Modern) + Newsreader for Latin/Math
+   paired with slender CJK serif/editorial fallbacks so prose and LaTeX formulas share one seamless look. */
+.claude-prose {
+  font-family:
+    'KaTeX_Main',
+    'Latin Modern Roman',
+    'Newsreader',
+    'Source Han Serif CN',
+    'Noto Serif SC',
+    'Songti SC',
+    'STSong',
+    'PingFang SC',
+    'HarmonyOS Sans SC',
+    'Microsoft YaHei UI',
+    serif;
+  line-height: 1.86;
+  letter-spacing: 0.014em;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.claude-prose p {
+  margin-top: 0.68em;
+  margin-bottom: 0.68em;
+}
+
+.claude-prose h1,
+.claude-prose h2,
+.claude-prose h3 {
+  font-family:
+    'KaTeX_Main',
+    'Latin Modern Roman',
+    'Newsreader',
+    'Source Han Serif CN',
+    'Noto Serif SC',
+    'Songti SC',
+    Georgia,
+    serif;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--accent-text-light);
+}
+
+.dark .claude-prose h1,
+.dark .claude-prose h2,
+.dark .claude-prose h3 {
+  color: var(--accent-text-dark);
+}
+
+.claude-prose strong {
+  color: var(--accent-text-light);
+}
+
+.dark .claude-prose strong {
+  color: var(--accent-text-dark);
+}
+
+/* Gemini Flowing Prismatic Accents */
+.gemini-gradient-text {
+  background: linear-gradient(115deg, var(--accent-from) 0%, var(--accent-to) 52%, #ec4899 100%);
+  background-size: 220% 220%;
+  animation: geminiGradientFlow 11s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Pure visual pill background for Framer Motion layoutId elements:
+   ZERO CSS transform transitions so Framer Motion owns 100% of the silky spring motion */
+.active-pill-bg {
+  pointer-events: none;
+  background: linear-gradient(118deg, var(--accent-from) 0%, var(--accent-to) 100%);
+  color: #ffffff;
+  box-shadow:
+    0 6px 20px -4px var(--accent-glow),
+    0 2px 6px -1px rgba(15, 23, 42, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.38),
+    inset 0 -1px 2px rgba(30, 27, 75, 0.22);
+}
+
+.gemini-btn {
+  background: linear-gradient(118deg, var(--accent-from) 0%, var(--accent-to) 100%);
+  background-size: 200% 200%;
+  animation: geminiGradientFlow 10s ease infinite;
+  color: #ffffff;
+  box-shadow:
+    0 6px 20px -4px var(--accent-glow),
+    0 2px 6px -1px rgba(15, 23, 42, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.38),
+    inset 0 -1px 2px rgba(30, 27, 75, 0.25);
+  transition:
+    transform 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gemini-btn:hover {
+  transform: scale(1.015);
+  filter: brightness(1.07);
+  box-shadow:
+    0 12px 30px -5px var(--accent-glow),
+    0 4px 12px -2px rgba(15, 23, 42, 0.28),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.48);
+}
+
+.gemini-btn:active {
+  transform: scale(0.97);
+  filter: brightness(0.93);
+  transition-duration: 0.14s;
+  box-shadow:
+    inset 0 3px 8px rgba(15, 23, 42, 0.45),
+    inset 0 1px 2px rgba(15, 23, 42, 0.35),
+    0 1px 2px rgba(99, 102, 241, 0.25);
+}
+
+/* Harmonious Frosted Glass Surfaces with 3D Depth & Specular Rims */
+.glass-panel {
+  background: rgba(246, 247, 253, 0.56);
+  backdrop-filter: blur(32px) saturate(165%);
+  -webkit-backdrop-filter: blur(32px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.64);
+  box-shadow:
+    0 18px 46px -16px rgba(15, 23, 42, 0.16),
+    0 4px 14px -4px rgba(15, 23, 42, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.05);
+}
+
+.dark .glass-panel {
+  background: rgba(11, 14, 24, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 24px 56px -16px rgba(0, 0, 0, 0.72),
+    0 6px 18px -6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.glass-card {
+  background: rgba(248, 249, 255, 0.48);
+  backdrop-filter: blur(22px) saturate(152%);
+  -webkit-backdrop-filter: blur(22px) saturate(152%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 8px 26px -10px rgba(15, 23, 42, 0.12),
+    0 2px 6px -2px rgba(15, 23, 42, 0.06),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  transition:
+    background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .glass-card {
+  background: rgba(18, 22, 36, 0.54);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    0 12px 32px -12px rgba(0, 0, 0, 0.58),
+    0 3px 10px -4px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Interactive Tactile Card: Silky Outward Scale + Deepen + 3D Shadow (Zero edge oscillation!) */
+.tactile-card {
+  cursor: pointer;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  will-change: transform;
+  transition:
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tactile-card:hover {
+  transform: scale(1.012);
+  background: rgba(244, 246, 255, 0.74);
+  border-color: rgba(99, 102, 241, 0.44);
+  box-shadow:
+    0 22px 46px -14px rgba(49, 46, 129, 0.22),
+    0 8px 18px -6px rgba(15, 23, 42, 0.12),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.92);
+}
+
+.dark .tactile-card:hover {
+  background: rgba(24, 30, 50, 0.78);
+  border-color: rgba(129, 140, 248, 0.44);
+  box-shadow:
+    0 26px 54px -14px rgba(0, 0, 0, 0.8),
+    0 8px 22px -6px rgba(79, 70, 229, 0.26),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14);
+}
+
+.tactile-card:active {
+  transform: scale(0.982);
+  transition-duration: 0.14s;
+  background: rgba(235, 238, 250, 0.76);
+  box-shadow:
+    inset 0 4px 12px rgba(15, 23, 42, 0.18),
+    inset 0 1px 3px rgba(15, 23, 42, 0.14),
+    0 1px 2px rgba(255, 255, 255, 0.6);
+}
+
+.dark .tactile-card:active {
+  background: rgba(10, 13, 22, 0.82);
+  box-shadow:
+    inset 0 5px 14px rgba(0, 0, 0, 0.75),
+    inset 0 1px 3px rgba(0, 0, 0, 0.65),
+    0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Carved-in Recessed Well (3D Sunken Track for Segmented Controls, Docks & Inputs) */
+.recessed-well {
+  background: rgba(15, 23, 42, 0.065);
+  box-shadow:
+    inset 0 2.5px 6px rgba(15, 23, 42, 0.13),
+    inset 0 1px 2px rgba(15, 23, 42, 0.09),
+    0 1px 0 rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.dark .recessed-well {
+  background: rgba(4, 6, 12, 0.56);
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.72),
+    inset 0 1px 2px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(0, 0, 0, 0.35);
+}
+
+/* Tactile Pill Button (Zero hover position shift; silky color/shadow depth + crisp sunken press) */
+.tactile-pill {
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease,
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tactile-pill:hover {
+  box-shadow:
+    0 8px 20px -6px rgba(15, 23, 42, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.dark .tactile-pill:hover {
+  box-shadow:
+    0 10px 24px -6px rgba(0, 0, 0, 0.58),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+
+.tactile-pill:active {
+  transform: scale(0.975);
+  transition-duration: 0.12s;
+  box-shadow:
+    inset 0 3px 7px rgba(15, 23, 42, 0.24),
+    inset 0 1px 2px rgba(15, 23, 42, 0.18);
+}
+
+.dark .tactile-pill:active {
+  box-shadow:
+    inset 0 4px 9px rgba(0, 0, 0, 0.72),
+    inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.gemini-composer {
+  background: rgba(248, 249, 255, 0.72);
+  border: 1px solid rgba(99, 102, 241, 0.24);
+  box-shadow:
+    inset 0 2px 6px rgba(15, 23, 42, 0.07),
+    0 12px 34px -14px rgba(66, 133, 244, 0.2);
+  transition:
+    background-color 0.36s ease,
+    border-color 0.36s ease,
+    box-shadow 0.42s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.dark .gemini-composer {
+  background: rgba(14, 18, 30, 0.76);
+  border: 1px solid rgba(129, 140, 248, 0.24);
+  box-shadow:
+    inset 0 3px 10px rgba(0, 0, 0, 0.55),
+    0 14px 36px -14px rgba(0, 0, 0, 0.65);
+}
+
+.gemini-composer:focus-within {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(99, 102, 241, 0.68);
+  box-shadow:
+    0 0 0 3.5px rgba(99, 102, 241, 0.16),
+    0 22px 48px -14px rgba(79, 70, 229, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.dark .gemini-composer:focus-within {
+  background: rgba(18, 24, 42, 0.88);
+  box-shadow:
+    0 0 0 3.5px rgba(129, 140, 248, 0.2),
+    0 24px 52px -12px rgba(0, 0, 0, 0.82),
+    0 8px 24px -8px rgba(99, 102, 241, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Eye-care paper filter modes for PDF Canvas */
+.pdf-paper-dark {
+  filter: invert(0.89) hue-rotate(180deg) contrast(0.95);
+}
+.pdf-paper-sepia {
+  filter: sepia(0.24) brightness(0.97) contrast(0.98);
+}
+
+/* ================================================================
+   MINIMAL STYLE OVERRIDES (Claude / Apple Notes calm editorial look)
+   ================================================================ */
+.style-minimal .gemini-gradient-text {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: #18181b;
+  animation: none;
+}
+
+.dark.style-minimal .gemini-gradient-text {
+  color: #f4f4f5;
+}
+
+.style-minimal .active-pill-bg,
+.style-minimal .gemini-btn {
+  background: var(--accent-from);
+  animation: none;
+  color: #ffffff;
+  box-shadow:
+    0 5px 14px -4px var(--accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.style-minimal .gemini-btn:hover {
+  background: var(--accent-from);
+  filter: brightness(1.08);
+  box-shadow:
+    0 9px 22px -6px var(--accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.dark.style-minimal .active-pill-bg,
+.dark.style-minimal .gemini-btn {
+  background: var(--accent-from);
+  color: #ffffff;
+  box-shadow:
+    0 5px 16px -4px var(--accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.dark.style-minimal .gemini-btn:hover {
+  background: var(--accent-from);
+  filter: brightness(1.1);
+}
+
+.style-minimal .glass-panel {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(24, 24, 27, 0.09);
+  box-shadow: 0 6px 24px -12px rgba(24, 24, 27, 0.08);
+}
+
+.dark.style-minimal .glass-panel {
+  background: #18191e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.55);
+}
+
+.style-minimal .glass-card {
+  background: #fcfcfb;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(24, 24, 27, 0.085);
+  box-shadow: 0 2px 10px -4px rgba(24, 24, 27, 0.05);
+}
+
+.dark.style-minimal .glass-card {
+  background: #1e2026;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.42);
+}
+
+.style-minimal .tactile-card:hover {
+  background: #f7f6f2;
+  border-color: rgba(24, 24, 27, 0.22);
+  box-shadow: 0 14px 30px -12px rgba(24, 24, 27, 0.14);
+}
+
+.dark.style-minimal .tactile-card:hover {
+  background: #24272f;
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.7);
+}
+
+.style-minimal .gemini-composer {
+  background: #ffffff;
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  box-shadow: inset 0 1.5px 4px rgba(24, 24, 27, 0.05), 0 6px 20px -10px rgba(24, 24, 27, 0.08);
+}
+
+.dark.style-minimal .gemini-composer {
+  background: #1b1d23;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.style-minimal .gemini-composer:focus-within {
+  border-color: rgba(24, 24, 27, 0.42);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08), 0 14px 32px -12px rgba(24, 24, 27, 0.14);
+}
+
+.dark.style-minimal .gemini-composer:focus-within {
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08), 0 16px 36px -12px rgba(0, 0, 0, 0.72);
+}
+
+/* ================================================================
+   CLAUDE STYLE OVERRIDES (Anthropic Warm Parchment + Terracotta #D97757)
+   ================================================================ */
+.style-claude {
+  color: #2d2a24;
+}
+
+.dark.style-claude {
+  color: #edeae2;
+}
+
+.style-claude .gemini-gradient-text {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: #2b2720;
+  animation: none;
+}
+
+.dark.style-claude .gemini-gradient-text {
+  color: #f3efe6;
+}
+
+.style-claude .active-pill-bg,
+.style-claude .gemini-btn {
+  background: #d97757;
+  animation: none;
+  color: #ffffff;
+  box-shadow:
+    0 5px 14px -4px rgba(217, 119, 87, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.style-claude .gemini-btn:hover {
+  background: #c6613f;
+  box-shadow:
+    0 9px 22px -6px rgba(198, 97, 63, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.dark.style-claude .active-pill-bg,
+.dark.style-claude .gemini-btn {
+  background: #d97757;
+  color: #ffffff;
+  box-shadow:
+    0 5px 16px -4px rgba(217, 119, 87, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.dark.style-claude .gemini-btn:hover {
+  background: #e18466;
+}
+
+.style-claude .glass-panel {
+  background: #faf8f4;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(61, 57, 41, 0.11);
+  box-shadow: 0 8px 26px -14px rgba(61, 57, 41, 0.12);
+}
+
+.dark.style-claude .glass-panel {
+  background: #2b2a27;
+  border: 1px solid rgba(240, 236, 226, 0.09);
+  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.55);
+}
+
+.style-claude .glass-card {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(61, 57, 41, 0.095);
+  box-shadow: 0 2px 10px -4px rgba(61, 57, 41, 0.06);
+}
+
+.dark.style-claude .glass-card {
+  background: #33312d;
+  border: 1px solid rgba(240, 236, 226, 0.08);
+  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.42);
+}
+
+.style-claude .tactile-card:hover {
+  background: #fdfcf9;
+  border-color: rgba(217, 119, 87, 0.4);
+  box-shadow: 0 14px 28px -12px rgba(61, 57, 41, 0.14);
+}
+
+.dark.style-claude .tactile-card:hover {
+  background: #3a3833;
+  border-color: rgba(217, 119, 87, 0.48);
+  box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.65);
+}
+
+.style-claude .gemini-composer {
+  background: #ffffff;
+  border: 1px solid rgba(61, 57, 41, 0.16);
+  box-shadow:
+    inset 0 1.5px 4px rgba(61, 57, 41, 0.04),
+    0 6px 20px -10px rgba(61, 57, 41, 0.1);
+}
+
+.dark.style-claude .gemini-composer {
+  background: #302e2a;
+  border: 1px solid rgba(240, 236, 226, 0.14);
+}
+
+.style-claude .gemini-composer:focus-within {
+  border-color: rgba(217, 119, 87, 0.65);
+  box-shadow:
+    0 0 0 3px rgba(217, 119, 87, 0.14),
+    0 14px 30px -12px rgba(61, 57, 41, 0.14);
+}
+
+.dark.style-claude .gemini-composer:focus-within {
+  border-color: rgba(217, 119, 87, 0.72);
+  box-shadow:
+    0 0 0 3px rgba(217, 119, 87, 0.18),
+    0 16px 34px -12px rgba(0, 0, 0, 0.72);
+}
+
+.style-claude .recessed-well {
+  background: rgba(61, 57, 41, 0.06);
+  border-color: rgba(61, 57, 41, 0.08);
+}
+
+.dark.style-claude .recessed-well {
+  background: rgba(15, 14, 12, 0.35);
+  border-color: rgba(240, 236, 226, 0.07);
+}
+
+/* ================================================================
+   FONT PRESET OVERRIDE: Standard System Sans vs Claude Official Font
+   ================================================================ */
+.font-standard,
+.font-standard body,
+.font-standard .font-sans,
+.font-standard .font-serif,
+.font-standard .claude-prose {
+  font-family:
+    'Plus Jakarta Sans',
+    'PingFang SC',
+    'HarmonyOS Sans SC',
+    'Microsoft YaHei UI',
+    'Microsoft YaHei',
+    'Segoe UI',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif !important;
+  letter-spacing: 0 !important;
+}
+
+/* Tactile fine grain overlay */
+.aurora-grain {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 0.75px, transparent 0.75px);
+  background-size: 22px 22px;
+}
+
+/* Hide scrollbars cleanly on mobile horizontal pill rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Prevent scrollbar appearance from shifting centered layouts on desktop ONLY
+   (Never reserve gutter on Android/mobile touch screens where it causes uneven margins!) */
+.overflow-y-auto {
+  overflow-x: hidden;
+}
+@media (pointer: fine) {
+  .overflow-y-auto {
+    scrollbar-gutter: stable;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.24);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.45);
+}
+
+/* PDF.js selectable text layer */
+.pdf-page-container {
+  position: relative;
+  margin: 0 auto 16px auto;
+  box-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.18);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.pdf-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  text-size-adjust: none;
+  user-select: text;
+}
+
+.pdf-text-layer span {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.pdf-text-layer ::selection {
+  background: rgba(99, 102, 241, 0.28);
+}
+
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.45rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.katex {
+  font-size: 1.04em;
+}
